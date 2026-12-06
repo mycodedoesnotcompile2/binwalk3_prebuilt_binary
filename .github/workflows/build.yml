@@ -227,11 +227,19 @@ jobs:
             CC_COMPILER="cargo"
           fi
           
+          # if [[ $TARGET == "mips"* ]]; then
+          #   $CC_COMPILER +nightly build -Z build-std=std,panic_abort -p binwalk --release --target $TARGET
+          # else
+          #   $CC_COMPILER build -p binwalk --release --target $TARGET
+          # fi
+
           if [[ $TARGET == "mips"* ]]; then
-            $CC_COMPILER +nightly build -Z build-std=std,panic_abort -p binwalk --release --target $TARGET
+             NIGHTLY_CARGO="$(rustup which cargo --toolchain nightly)"
+             NIGHTLY_RUSTC="$(rustup which rustc --toolchain nightly)"
+             RUSTC="$NIGHTLY_RUSTC" "$NIGHTLY_CARGO" build -Z build-std=std,panic_abort -p binwalk --release --target "$TARGET"
           else
-            $CC_COMPILER build -p binwalk --release --target $TARGET
-          fi
+            $CC_COMPILER build -p binwalk --release --target "$TARGET"
+          fi   
       
       - name: List build information
         run: |
@@ -304,7 +312,7 @@ jobs:
           mv -f *.sha256.txt "/tmp/hashes/"
   
      - name: Create a new Github release
-       uses: softprops/action-gh-release@718ea10b132b3b2eba29c1007bb80653f286566b #v3.0.1
+       uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 #v3.0.5
        with:
          make_latest: true
          body_path: ${{ env.RELEASE_NOTES }}
