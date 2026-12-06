@@ -136,7 +136,7 @@ jobs:
             
           - TARGET: mips64el-unknown-linux-gnuabi64
             OS: ubuntu-24.04
-            CC_PKG: gcc-mips64el-linux-gnuabi64 g++-mips64el-linux-gnuabi64
+            CC_PKG: gcc-mips64el-linux-gnuabi64 g++-mips64el-linux-gnuabi64 binutils-mips64el-linux-gnuabi64
            
           # - TARGET: mips64el-unknown-linux-muslabi64
           #   OS: ubuntu-latest
@@ -144,7 +144,7 @@ jobs:
 
           - TARGET: mips64-unknown-linux-gnuabi64
             OS: ubuntu-24.04
-            CC_PKG: gcc-mips64-linux-gnuabi64 g++-mips64-linux-gnuabi64
+            CC_PKG: gcc-mips64el-linux-gnuabi64 g++-mips64el-linux-gnuabi64 binutils-mips64el-linux-gnuabi64
            
           # - TARGET: mips64-unknown-linux-muslabi64
           #   OS: ubuntu-latest
